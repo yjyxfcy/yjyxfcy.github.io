@@ -29,7 +29,7 @@
 <meta property="og:description" content="这一讲把深度网络的零件拆成非线性激活、损失与优化、正则化、归一化四块。课件正文重点讲新激活和归一化层，损失函数、梯度下降与 L1&#x2F;L2&#x2F;Dropout 放在附录里，但训练和排错都绕不开。下面按这条线把核心公式、推导直觉和模型里的实际搭配串起来复习。 为什么要非线性：从单层到万能逼近 叠线性层等于白叠 单层网络就是个线性映射 y^&#x3D;Wx+b\hat y&#x3D;Wx+by^​&#x3D;Wx+b（按列向量约定，W">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-04T04:02:00.000Z">
-<meta property="article:modified_time" content="2026-12-28T08:55:22.721Z">
+<meta property="article:modified_time" content="2026-12-28T10:18:25.986Z">
 <meta property="article:author" content="Yjy">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -378,7 +378,7 @@
         aria-expanded="true"
       >
         多模态学习
-        <span class="list-group-count">(8)</span>
+        <span class="list-group-count">(11)</span>
         <i class="iconfont icon-arrowright"></i>
       </a>
       
@@ -462,6 +462,33 @@
         </a>
       
     
+      
+      
+        <a href="/2026/11/04/mml9/" title="多模态大模型进阶"
+           class="list-group-item list-group-item-action
+           ">
+          <span class="category-post">多模态大模型进阶</span>
+        </a>
+      
+    
+      
+      
+        <a href="/2026/11/04/mml10/" title="生成模型"
+           class="list-group-item list-group-item-action
+           ">
+          <span class="category-post">生成模型</span>
+        </a>
+      
+    
+      
+      
+        <a href="/2026/11/04/mml11/" title="具身智能"
+           class="list-group-item list-group-item-action
+           ">
+          <span class="category-post">具身智能</span>
+        </a>
+      
+    
   </div>
 
         
@@ -493,7 +520,7 @@
               <p id="updated-time" class="note note-info" style="">
                 
                   
-                    本文最后更新于 2026年12月28日 下午
+                    本文最后更新于 2026年12月28日 晚上
                   
                 
               </p>
@@ -704,7 +731,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p>AdaLN（自适应层归一化）是 LN 的变体：缩放/偏移参数不再固定，而是由条件信号生成——条件 C 可以是扩散时间步 t、类别标签或文本嵌入：</p>
 <p class="katex-block "><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">AdaLN</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>h</mi><mo separator="true">,</mo><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mi>γ</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo>⊙</mo><mover accent="true"><mi>h</mi><mo>^</mo></mover><mo>+</mo><mi>β</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{AdaLN}(h,C)=\gamma(C)\odot\hat h+\beta(C)
 </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">AdaLN</span></span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊙</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0412em;vertical-align:-0.0833em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">h</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mclose">)</span></span></span></span></span></p>
-<p>式中 h 帽为 LN 标准化后的向量，⊙ 为逐元素乘；缩放与偏移由条件嵌入经小映射网络产生。AdaLN-Zero 再把残差支路上的调制/门控权重初始化为 0，配合 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>←</mo><mi>h</mi><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo>⊙</mo><mi>F</mi><mo stretchy="false">(</mo><mi>h</mi><mo separator="true">,</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h\leftarrow h+g(C)\odot F(h,C)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊙</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mclose">)</span></span></span></span>，初始时支路输出接近 0、整块近似恒等映射，深层堆叠训练更稳。DiT、SD3、Flux 等扩散 Transformer 都用这套设计（生成专题属于课件后面的选讲专题）。</p>
+<p>式中 h 帽为 LN 标准化后的向量，⊙ 为逐元素乘；缩放与偏移由条件嵌入经小映射网络产生。AdaLN-Zero 再把残差支路上的调制/门控权重初始化为 0，配合 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>←</mo><mi>h</mi><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo>⊙</mo><mi>F</mi><mo stretchy="false">(</mo><mi>h</mi><mo separator="true">,</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h\leftarrow h+g(C)\odot F(h,C)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊙</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mclose">)</span></span></span></span>，初始时支路输出接近 0、整块近似恒等映射，深层堆叠训练更稳。DiT、SD3、Flux 等扩散 Transformer 都用这套设计（生成专题见第 10 讲生成模型选讲）。</p>
 <h3 id="多模态与生成模型里用哪种">多模态与生成模型里用哪种</h3>
 <p>课件两张表很能说明趋势，我摘几条：多模态——CLIP-ResNet 视觉用 BN、语言用 LN；CLIP-ViT 两边都 LN；LLaVA、Llama 3.2/4 Vision、Qwen2-VL、MiniGPT-4 都是视觉 LN + 语言 RMSNorm；Qwen2.5-VL 干脆两边 RMSNorm；GN/IN 很少见。生成——VQGAN 用 GroupNorm，StyleGAN 用 PixelNorm+AdaIN，DDPM 的 U-Net 用 GroupNorm，SD1.x/2.x/SDXL 用 GroupNorm+LayerNorm，DiT 用 AdaLN-Zero，SD3/3.5 的 MMDiT 用 AdaLN-Zero+LayerNorm，FLUX.1 用 AdaLN-Zero+LayerNorm+QK-RMSNorm。</p>
 <p>整体趋势是视觉编码器偏 LN（与批量无关、好对接）、语言侧偏 RMSNorm、条件扩散主干靠 AdaLN 注入条件。表里 Gemma 3 用 SigLIP 的 LN 配语言 RMSNorm；FLUX.2 用 AdaLN + RMSNorm/QK-Norm，QK-Norm 作用在 query 和 key 上稳住内积尺度。</p>

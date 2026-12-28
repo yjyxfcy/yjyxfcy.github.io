@@ -29,7 +29,7 @@
 <meta property="og:description" content="整理这一讲时，我按“什么是模态、研究怎么走来、难在哪五件事、能拿去做什么”重排了课件内容。多模态很容易被想成“把图和文字一起喂进模型”，真正绕不开的其实是信息互补、跨模态对应和开放式生成。这份笔记把官方定义、典型例子和对应方法放在一起记。 模态是什么：从定义到沟通行为 模态的定义与常见例子 课件给了两个层次的定义。统计上说 multimodal 是多个模式，即概率密度函数里多个不同的“峰”（局部">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-04T04:01:00.000Z">
-<meta property="article:modified_time" content="2026-12-28T08:50:56.412Z">
+<meta property="article:modified_time" content="2026-12-28T10:18:25.983Z">
 <meta property="article:author" content="Yjy">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -378,7 +378,7 @@
         aria-expanded="true"
       >
         多模态学习
-        <span class="list-group-count">(8)</span>
+        <span class="list-group-count">(11)</span>
         <i class="iconfont icon-arrowright"></i>
       </a>
       
@@ -462,6 +462,33 @@
         </a>
       
     
+      
+      
+        <a href="/2026/11/04/mml9/" title="多模态大模型进阶"
+           class="list-group-item list-group-item-action
+           ">
+          <span class="category-post">多模态大模型进阶</span>
+        </a>
+      
+    
+      
+      
+        <a href="/2026/11/04/mml10/" title="生成模型"
+           class="list-group-item list-group-item-action
+           ">
+          <span class="category-post">生成模型</span>
+        </a>
+      
+    
+      
+      
+        <a href="/2026/11/04/mml11/" title="具身智能"
+           class="list-group-item list-group-item-action
+           ">
+          <span class="category-post">具身智能</span>
+        </a>
+      
+    
   </div>
 
         
@@ -493,7 +520,7 @@
               <p id="updated-time" class="note note-info" style="">
                 
                   
-                    本文最后更新于 2026年12月28日 下午
+                    本文最后更新于 2026年12月28日 晚上
                   
                 
               </p>
@@ -630,7 +657,7 @@
 <p>零样本学习借类别名词向量当语义原型识别未见类。课件例子是 ViCo（Word Embeddings from Visual Co-occurrences）：GloVe 靠文本共现，文字常一起出现的词未必同类；ViCo 用图像视觉共现训词嵌入，得到比 GloVe 更同质内聚的聚类簇，体现了视觉帮语言。拿“谁拿着雨伞”串一遍：编码成向量是表示，“雨伞”找框是对齐，问题与区域合并判断是融合，生成句子答案带翻译，借图文预训练知识是协同学习。</p>
 <h2 id="课程地图与真实应用">课程地图与真实应用</h2>
 <h3 id="课程路线、考核与选题">课程路线、考核与选题</h3>
-<p>Course Plan 前段是表征：视觉 CNN、分类检测（第 3、4 讲）、生成式 VAE/GAN/扩散（生成细节见课件后面的选讲专题）；语言建模、RNN 与 Transformer（第 5 讲展开序列与图建模）；跨模态表征、对齐、转换映射、融合协同（第 6、7 讲）。后段应用为多模态预训练与大模型（第 8 讲）、跨模态描述生成（图视频描述，用语言或声音生成图视频）、视觉与常识问答、带星号的具身智能选讲（3D 场景、导航操作）。</p>
+<p>Course Plan 前段是表征：视觉 CNN、分类检测（第 3、4 讲）、生成式 VAE/GAN/扩散（生成细节见第 10 讲生成模型选讲）；语言建模、RNN 与 Transformer（第 5 讲展开序列与图建模）；跨模态表征、对齐、转换映射、融合协同（第 6、7 讲）。后段应用为多模态预训练与大模型（第 8 讲）、跨模态描述生成（图视频描述，用语言或声音生成图视频）、视觉与常识问答、带星号的具身智能选讲（3D 场景、导航操作）。</p>
 <p>考核为作业 30%（各 10%）、期中 30%、项目 40%（展示 10% + 实现报告 30%）。项目点子如：按声音或文字生成图像、验证视觉注意力在 VQA 中的作用、电影剧本转分镜、把语言或声音 grounding 到图区域。展示标准可当报告清单：动机概览、清晰问题陈述、技术细节与背景、与课上方法关系、方法和评价优缺点、扩展方向。参考书列了 Goodfellow 等 Deep Learning、Szeliski 视觉教材、From Unimodal to Multimodal Machine Learning 及顶会论文。</p>
 <h3 id="从专用工具到原生多模态模型">从专用工具到原生多模态模型</h3>
 <p>应用开场是实时视频描述模型，随后有微软演示、小冰歌词《我知我新》和 Suno 音乐生成：流式描述要控制延迟与连贯，音乐生成跨语言、旋律与声音。GPT 演进表从 GPT-1（2018，117M，512 tokens，预训练加微调）、GPT-2（零样本）、GPT-3（175B，上下文学习）、GPT-4（2023，多模态与对齐，8K/32K 上下文）、GPT-5（推理加工具与智能体训练）到 GPT-6 Astra（1.05M 上下文，计算机操作与自主智能体）；Google 对照线是 BERT 表征、PaLM 规模涌现、Gemini 1.0 原生多模态、Gemini 2.5 思考与工具、Gemini 3.x 多模态推理与智能体。</p>

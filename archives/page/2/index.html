@@ -354,10 +354,10 @@
           </time>
           <h2 class="archive-card-title">08 · 视觉语言基础模型</h2>
           
-            <p class="archive-card-excerpt">ViT：把图像切成词 像素直接进 Transformer 的内存灾难 课件先试“把图像当一组像素值”直接喂标准 Transformer（Generative Pretraining from</p>
+            <p class="archive-card-excerpt">这一讲把第 7 讲的注意力零件组装成了视觉语言基础模型。我复习时按五条线记：ViT 切块与算力账、ViT 的正则增强与蒸馏、BERT 与 GPT 两条预训练路线、LLaMA 与 GQA 和</p>
           
           <div class="archive-card-meta">
-            <span><i class="iconfont icon-clock-fill"></i>38 min read</span>
+            <span><i class="iconfont icon-clock-fill"></i>59 min read</span>
             <span><i class="archive-card-lang-icon"></i>Chinese</span>
           </div>
           
@@ -376,10 +376,10 @@
           </time>
           <h2 class="archive-card-title">07 · 跨模态对齐与注意力</h2>
           
-            <p class="archive-card-excerpt">对齐与上下文化表示：为什么需要注意力 对齐的定义 课件给对齐下的定义：识别并建模多个模态所有元素之间的跨模态连接，从数据结构出发。它分离散对齐（离散元素与连接）和连续对齐（分割与连续 war</p>
+            <p class="archive-card-excerpt">这一讲我复习的主线很清晰：跨模态对齐先是一个要建模的连接问题，后来变成注意力层里可微的权重，再被装进 Transformer 和图像描述模型里。我把显式与隐式对齐、Bahdanau 注意力与</p>
           
           <div class="archive-card-meta">
-            <span><i class="iconfont icon-clock-fill"></i>35 min read</span>
+            <span><i class="iconfont icon-clock-fill"></i>53 min read</span>
             <span><i class="archive-card-lang-icon"></i>Chinese</span>
           </div>
           
@@ -398,10 +398,10 @@
           </time>
           <h2 class="archive-card-title">06 · 多模态表示与融合</h2>
           
-            <p class="archive-card-excerpt">多模态表示的三条路线：融合、协调、分解 表示的定义与三种数量关系 课件的定义：学习能反映不同模态个体元素之间跨模态交互的表示，这是大多数多模态问题的核心积木。我觉得最妙的是它用“模态数”和“</p>
+            <p class="archive-card-excerpt">这一讲对应第 6 讲前半部分：多模态表示。课件的骨架特别整齐——按模态数和表示数的多少分成融合、协调、分解三条路线，再用信息论把共享与私有讲清楚，后半段接上自监督预训练。复习时最易错的是把余</p>
           
           <div class="archive-card-meta">
-            <span><i class="iconfont icon-clock-fill"></i>46 min read</span>
+            <span><i class="iconfont icon-clock-fill"></i>52 min read</span>
             <span><i class="archive-card-lang-icon"></i>Chinese</span>
           </div>
           
@@ -420,10 +420,10 @@
           </time>
           <h2 class="archive-card-title">05 · 自然语言、序列与图建模</h2>
           
-            <p class="archive-card-excerpt">NLP 的目标与词的表示：从编号到词义 NLP 想做什么 课件给的目标很明确：对广泛语言的深度理解，超越字符串处理或关键词匹配。想建的系统分两档：雄心档（语音识别、机器翻译、信息抽取、对话理</p>
+            <p class="archive-card-excerpt">这一讲是第 5 讲，主线是把离散的词变成向量，再用序列模型和图模型建模上下文与关系。复习时最容易混的是 CBOW 与 Skip-gram 的方向、RNN 梯度连乘的来源，以及 LSTM 加法</p>
           
           <div class="archive-card-meta">
-            <span><i class="iconfont icon-clock-fill"></i>42 min read</span>
+            <span><i class="iconfont icon-clock-fill"></i>53 min read</span>
             <span><i class="archive-card-lang-icon"></i>Chinese</span>
           </div>
           
@@ -442,10 +442,10 @@
           </time>
           <h2 class="archive-card-title">04 · 目标检测与图像分割</h2>
           
-            <p class="archive-card-excerpt">分类、检测、分割：三种任务三种输出 任务区别与框的表示 先把三种任务的输出分清：分类输出整图一个类别；检测输出每个物体的类别加边界框；语义分割给每个像素一个类别、但不区分同类的不同实例；实例</p>
+            <p class="archive-card-excerpt">第 3 讲的分类网络对整张图只给一个标签，这一讲把任务推进到框和像素：检测圈出每个物体，分割给每个像素定性。我复习时按四条线串——输出与指标怎么对齐、两阶段检测怎样省掉重复计算并让提议可学、</p>
           
           <div class="archive-card-meta">
-            <span><i class="iconfont icon-clock-fill"></i>44 min read</span>
+            <span><i class="iconfont icon-clock-fill"></i>56 min read</span>
             <span><i class="archive-card-lang-icon"></i>Chinese</span>
           </div>
           
@@ -464,10 +464,10 @@
           </time>
           <h2 class="archive-card-title">03 · 计算机视觉基础与分类网络</h2>
           
-            <p class="archive-card-excerpt">从全连接到卷积：为什么图像偏偏要用卷积 全连接层的参数灾难 课件先摆全连接层：一个输出神经元要看到整张图的所有像素。假设输入是 224×224×3224\times224\times3224</p>
+            <p class="archive-card-excerpt">这一讲把第 1、2 讲的全连接和反向传播落到图像上。我的主线理解是：卷积靠局部连接和权重共享压参数，再靠池化下采样扩感受野。下面按手算、谱系、轻量与动态卷积、数据与搜索整理。 卷积与池化的手</p>
           
           <div class="archive-card-meta">
-            <span><i class="iconfont icon-clock-fill"></i>51 min read</span>
+            <span><i class="iconfont icon-clock-fill"></i>55 min read</span>
             <span><i class="archive-card-lang-icon"></i>Chinese</span>
           </div>
           
@@ -486,10 +486,10 @@
           </time>
           <h2 class="archive-card-title">02 · 深度学习基础</h2>
           
-            <p class="archive-card-excerpt">为什么要非线性：从单层到万能逼近 叠线性层等于白叠 单层网络就是个线性映射 y^=Wx+b\hat y=Wx+by^​=Wx+b（这里 xxx 是列向量，WWW 的每一行是一个输出神经元；若</p>
+            <p class="archive-card-excerpt">这一讲把深度网络的零件拆成非线性激活、损失与优化、正则化、归一化四块。课件正文重点讲新激活和归一化层，损失函数、梯度下降与 L1/L2/Dropout 放在附录里，但训练和排错都绕不开。下面</p>
           
           <div class="archive-card-meta">
-            <span><i class="iconfont icon-clock-fill"></i>58 min read</span>
+            <span><i class="iconfont icon-clock-fill"></i>52 min read</span>
             <span><i class="archive-card-lang-icon"></i>Chinese</span>
           </div>
           
@@ -508,10 +508,10 @@
           </time>
           <h2 class="archive-card-title">01 · 多模态学习导论</h2>
           
-            <p class="archive-card-excerpt">多模态到底是什么：模态的定义与例子 “多峰”与模态 课件给了一个挺数学的说法：multimodal 就是概率密度函数里有多个不同的“峰”（局部极大值）。换句话说，数据不是集中在一种模式上，而</p>
+            <p class="archive-card-excerpt">整理这一讲时，我按“什么是模态、研究怎么走来、难在哪五件事、能拿去做什么”重排了课件内容。多模态很容易被想成“把图和文字一起喂进模型”，真正绕不开的其实是信息互补、跨模态对应和开放式生成。这</p>
           
           <div class="archive-card-meta">
-            <span><i class="iconfont icon-clock-fill"></i>29 min read</span>
+            <span><i class="iconfont icon-clock-fill"></i>49 min read</span>
             <span><i class="archive-card-lang-icon"></i>Chinese</span>
           </div>
           

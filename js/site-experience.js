@@ -10,9 +10,15 @@
         var expanded = button.getAttribute('aria-expanded') === 'true';
         var en = !/^zh(?:-|$)/i.test(document.documentElement.lang || 'zh-CN');
         button.textContent = en ? (expanded ? 'Show less ↑' : 'Read full poem ↓') : (expanded ? '收起 ↑' : '展开诗词 ↓');
+        poem.classList.remove('poem-clamped');
+        var needsClamp = window.innerWidth <= 767 && poem.scrollHeight > 345;
+        poem.classList.toggle('poem-clamped', needsClamp);
+        button.hidden = !needsClamp;
       }
       button.addEventListener('click', function() { var expanded = button.getAttribute('aria-expanded') === 'true'; button.setAttribute('aria-expanded', String(!expanded)); poem.classList.toggle('poem-expanded', !expanded); update(); });
-      document.querySelectorAll('.language-option').forEach(function(option) { option.addEventListener('click', update); });
+      document.querySelectorAll('.language-option').forEach(function(option) { option.addEventListener('click', function() { setTimeout(update, 60); }); });
+      window.addEventListener('resize', update);
+      window.refreshPoemExpandButton = update;
       poem.insertAdjacentElement('afterend', button); update();
     }
     var audio = document.getElementById('song-player');

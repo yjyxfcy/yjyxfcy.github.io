@@ -6087,7 +6087,7 @@ initSmart();
 // ---- 诗词库（按需加载）----
 let POEMS = [];
 let poemLibraryPromise = null;
-const POEM_LIBRARY_VERSION = '8f063acc206a';
+const POEM_LIBRARY_VERSION = '3dc9a5c89857';
 const POEM_GENRES = ['全部', '唐诗', '宋词', '诗经', '楚辞', '元曲', '五代词', '清词'];
 let poemGenre = localStorage.getItem('poemGenre') || '全部';
 
@@ -6205,26 +6205,105 @@ function fallbackPoemCtx() {
   };
 }
 
+function splitPoemKeep(text, breaks) {
+  const parts = [];
+  let buf = "";
+  for (let i = 0; i < text.length; i++) {
+    buf += text[i];
+    if (breaks.indexOf(text[i]) !== -1) { parts.push(buf); buf = ""; }
+  }
+  if (buf) parts.push(buf);
+  return parts;
+}
+
+function poemLines(text) {
+  const raw = String(text || "").trim();
+  let segs = raw.split(/\n+/).map(function(s) { return s.trim(); }).filter(Boolean);
+  if (segs.length <= 1 && /\s/.test(raw)) {
+    segs = raw.split(/\s+/).map(function(s) { return s.trim(); }).filter(Boolean);
+  }
+  const lines = [];
+  segs.forEach(function(seg) {
+    const cleanSeg = seg.replace(/\s+/g, "");
+    if (!cleanSeg) return;
+    if (cleanSeg.length <= 22) { lines.push(cleanSeg); return; }
+    splitPoemKeep(cleanSeg, "。！？").forEach(function(sent) {
+      if (sent.length <= 22) { lines.push(sent); return; }
+      let cur = "";
+      splitPoemKeep(sent, "，；").forEach(function(cl) {
+        if (cur && (cur + cl).length > 20) { lines.push(cur); cur = cl; }
+        else cur += cl;
+      });
+      if (cur) lines.push(cur);
+    });
+  });
+  return lines.length ? lines : [raw];
+}
+
+function renderPoemHead(infoEl, poem) {
+  if (!infoEl) return;
+  infoEl.innerHTML = "";
+  if (poem.o) {
+    const titleEl = document.createElement("div");
+    titleEl.className = "poem-title";
+    titleEl.textContent = "《" + poem.o + "》";
+    infoEl.appendChild(titleEl);
+  }
+  const byline = document.createElement("div");
+  byline.className = "poem-byline";
+  if (poem.g) {
+    const tag = document.createElement("span");
+    tag.className = "poem-genre-tag";
+    tag.textContent = poem.g;
+    byline.appendChild(tag);
+  }
+  const authorEl = document.createElement("span");
+  authorEl.className = "poem-author";
+  authorEl.textContent = poem.a;
+  byline.appendChild(authorEl);
+  infoEl.appendChild(byline);
+}
+
 function typePoem(poem, reasons) {
   if (poemTyping) { clearInterval(poemTyping); poemTyping = null; }
   const el = document.getElementById("poem-content");
   const infoEl = document.getElementById("poem-info");
   const reasonEl = document.getElementById("poem-reason");
-  reasonEl.innerText = contextPrefix(poemCtx) + "💡 " + poemReason(poem, reasons);
-  infoEl.innerText = "";
-  el.classList.add("typing");
-  el.innerText = "";
-  const full = poem.c;
-  let idx = 0;
-  const speed = Math.max(12, Math.min(45, Math.round(4200 / full.length)));
-  poemTyping = setInterval(function () {
-    idx++;
-    el.innerText = full.slice(0, idx);
-    if (idx >= full.length) {
-      clearInterval(poemTyping);
-      poemTyping = null;
-      el.classList.remove("typing");
-      infoEl.innerText = "—— " + poem.a + "《" + poem.o + "》 · " + (poem.g || "古典诗词");
+  if (!el) return;
+  const scroller = el.closest(".poem-scroll");
+  if (scroller) scroller.scrollTop = 0;
+  if (reasonEl) reasonEl.innerText = contextPrefix(poemCtx) + "💡 " + poemReason(poem, reasons);
+  renderPoemHead(infoEl, poem);
+  const lines = poemLines(poem.c);
+  el.innerHTML = "";
+  const rowEls = lines.map(function() {
+    const row = document.createElement("div");
+    row.className = "poem-line";
+    el.appendChild(row);
+    return row;
+  });
+  const totalChars = lines.join("").length || 1;
+  const step = totalChars > 140 ? 3 : totalChars > 70 ? 2 : 1;
+  const speed = Math.max(24, Math.min(60, Math.round(4500 / (totalChars / step))));
+  let lineIdx = 0;
+  let charIdx = 0;
+  rowEls[0].classList.add("typing");
+  if (window.refreshPoemExpandButton) window.refreshPoemExpandButton();
+  poemTyping = setInterval(function() {
+    charIdx += step;
+    const currentLine = lines[lineIdx];
+    rowEls[lineIdx].textContent = currentLine.slice(0, charIdx);
+    if (charIdx >= currentLine.length) {
+      rowEls[lineIdx].classList.remove("typing");
+      lineIdx++;
+      charIdx = 0;
+      if (lineIdx < rowEls.length) {
+        rowEls[lineIdx].classList.add("typing");
+      } else {
+        clearInterval(poemTyping);
+        poemTyping = null;
+        if (window.refreshPoemExpandButton) window.refreshPoemExpandButton();
+      }
     }
   }, speed);
 }
@@ -6317,7 +6396,7 @@ function toggleRead() {
   const poem = currentPoem();
   if (!poem) return;
   const u = new SpeechSynthesisUtterance(
-    poem.c.replace(/\n/g, "，") + "。" + poem.o + "，" + poem.a
+    poemLines(poem.c).join("，") + "。" + poem.o + "，" + poem.a
   );
   u.lang = "zh-CN";
   u.rate = 0.9;
@@ -6343,7 +6422,7 @@ function fallbackCopy(text) {
 function copyPoem() {
   const poem = currentPoem();
   if (!poem) return;
-  const text = poem.c + "\n—— " + poem.a + "《" + poem.o + "》";
+  const text = poemLines(poem.c).join("\n") + "\n—— " + poem.a + "《" + poem.o + "》" + (poem.g ? " · " + poem.g : "");
   const btn = document.getElementById("poem-copy-btn");
   const ok = function () {
     btn.innerText = "✓ 已复制";

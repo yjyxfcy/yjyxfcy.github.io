@@ -935,8 +935,8 @@
     <h3>📜 每日诗词</h3>
     <div id="poem-reason" class="poem-reason"></div>
     <div class="poem-scroll">
-      <div id="poem-content" class="poem-content">正在铺纸研墨…</div>
       <div id="poem-info" class="poem-info"></div>
+      <div id="poem-content" class="poem-content">正在铺纸研墨…</div>
     </div>
     <div class="poem-actions">
       <button id="poem-read-btn" class="poem-btn" onclick="toggleRead()">🔊 朗读</button>
@@ -946,7 +946,7 @@
   </div>
 </div>
 
-<script defer src="/js/site-daily.js?v=3f93c5bd44ea"></script>
+<script defer src="/js/site-daily.js?v=67ed32e57b84"></script>
 
 <style>
   .daily-wrapper {
@@ -1310,6 +1310,93 @@
     border: 2px solid #ff8fab;
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
   }
+
+  .poem-card .poem-scroll {
+    min-height: 12rem;
+    max-height: 28rem;
+    padding: 1.2rem 1rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 128, 128, 0.3) transparent;
+    display: block;
+    text-align: center;
+  }
+  .poem-card .poem-scroll:not(.poem-expanded) {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .poem-card .poem-info {
+    margin: 0 0 0.85rem;
+    font-size: 0.86rem;
+    opacity: 1;
+    text-align: center;
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Noto Serif SC", serif;
+  }
+  .poem-card .poem-info:empty { display: none; }
+  .poem-card .poem-title {
+    font-size: 1.14rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+  }
+  .poem-card .poem-byline {
+    margin-top: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.5rem;
+    font-size: 0.86rem;
+    opacity: 0.82;
+  }
+  .poem-card .poem-genre-tag {
+    font-family: system-ui, -apple-system, "PingFang SC", sans-serif;
+    font-size: 0.7rem;
+    line-height: 1.45;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    background: rgba(128, 128, 128, 0.08);
+    letter-spacing: 0;
+  }
+  .poem-card .poem-content {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 2.05;
+    text-align: center;
+    letter-spacing: 0.03em;
+  }
+  .poem-card .poem-line {
+    display: block;
+    min-height: 2.05em;
+    padding: 0 0.1em;
+    overflow-wrap: break-word;
+  }
+  .poem-card .poem-line.typing::after {
+    content: "▎";
+    margin-left: 2px;
+    color: #d33a3a;
+    animation: poem-blink 1s steps(1) infinite;
+  }
+  .poem-expand[hidden] { display: none !important; }
+  @media (max-width: 767px) {
+    .poem-card .poem-scroll {
+      max-height: none;
+      overflow-y: visible;
+      padding: 1rem 0.85rem;
+    }
+    .poem-card .poem-scroll.poem-clamped:not(.poem-expanded) {
+      max-height: 14rem;
+      overflow: hidden;
+      mask-image: linear-gradient(#000 72%, transparent);
+      -webkit-mask-image: linear-gradient(#000 72%, transparent);
+    }
+    .poem-card .poem-content { font-size: 1.02rem; line-height: 1.95; }
+    .poem-card .poem-line { min-height: 1.95em; }
+    .poem-card .poem-title { font-size: 1.06rem; }
+  }
 </style>
 
 
@@ -1404,7 +1491,7 @@
 <script src="/js/site-translations.js?v=675bd54ea02e.js"></script>
 
 
-<script src="/js/site-experience.js?v=b07845e51e8f.js"></script>
+<script src="/js/site-experience.js?v=2287d6d6ce70.js"></script>
 
 
 

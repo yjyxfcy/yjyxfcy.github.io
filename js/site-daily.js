@@ -6104,17 +6104,71 @@ async function loadPoemLibrary() {
 function updatePoemGenreButton() {
   const button = document.getElementById('poem-genre-btn');
   if (button) button.innerText = '体裁：' + poemGenre;
+  document.querySelectorAll('#poem-genre-menu .poem-genre-option').forEach(function (item) {
+    const active = item.getAttribute('data-genre') === poemGenre;
+    item.classList.toggle('active', active);
+    item.setAttribute('aria-checked', active ? 'true' : 'false');
+  });
 }
 
-function cyclePoemGenre() {
-  const current = POEM_GENRES.indexOf(poemGenre);
-  poemGenre = POEM_GENRES[(current + 1) % POEM_GENRES.length];
+function setPoemGenreMenu(open) {
+  const button = document.getElementById('poem-genre-btn');
+  const menu = document.getElementById('poem-genre-menu');
+  if (!button || !menu) return;
+  menu.hidden = !open;
+  button.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (!open) return;
+  const parent = menu.offsetParent || document.body;
+  const parentRect = parent.getBoundingClientRect();
+  const btnRect = button.getBoundingClientRect();
+  menu.style.top = (btnRect.top - parentRect.top - menu.offsetHeight - 8).toFixed(1) + 'px';
+  let center = btnRect.left - parentRect.left + btnRect.width / 2;
+  menu.style.left = center.toFixed(1) + 'px';
+  const rect = menu.getBoundingClientRect();
+  if (rect.left < 8) center += 8 - rect.left;
+  else if (rect.right > window.innerWidth - 8) center -= rect.right - window.innerWidth + 8;
+  menu.style.left = center.toFixed(1) + 'px';
+}
+
+function selectPoemGenre(genre) {
+  setPoemGenreMenu(false);
+  if (POEM_GENRES.indexOf(genre) < 0 || genre === poemGenre) return;
+  poemGenre = genre;
   localStorage.setItem('poemGenre', poemGenre);
   poemQueue = rankPoems(poemCtx || fallbackPoemCtx());
   poemIdx = 0;
   updatePoemGenreButton();
   renderPoem();
 }
+
+(function bindPoemGenreMenu() {
+  const button = document.getElementById('poem-genre-btn');
+  const menu = document.getElementById('poem-genre-menu');
+  if (!button || !menu) return;
+  POEM_GENRES.forEach(function (genre) {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'poem-genre-option';
+    item.setAttribute('role', 'menuitemradio');
+    item.setAttribute('data-genre', genre);
+    item.innerText = genre;
+    item.addEventListener('click', function () { selectPoemGenre(genre); });
+    menu.appendChild(item);
+  });
+  updatePoemGenreButton();
+  button.addEventListener('click', function (event) {
+    event.stopPropagation();
+    setPoemGenreMenu(menu.hidden);
+  });
+  menu.addEventListener('click', function (event) { event.stopPropagation(); });
+  document.addEventListener('click', function () { if (!menu.hidden) setPoemGenreMenu(false); });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !menu.hidden) {
+      setPoemGenreMenu(false);
+      button.focus();
+    }
+  });
+})();
 // ---- 诗词库结束 ----
 
 let poemQueue = [];

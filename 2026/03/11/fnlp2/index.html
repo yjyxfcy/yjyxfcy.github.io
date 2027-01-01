@@ -956,12 +956,13 @@ Most Frequent Sense：直接采用这个词最常用的意思<br>
     <div class="poem-actions">
       <button id="poem-read-btn" class="poem-btn" onclick="toggleRead()">🔊 朗读</button>
       <button id="poem-copy-btn" class="poem-btn" onclick="copyPoem()">📋 复制</button>
-      <button id="poem-genre-btn" class="poem-btn poem-genre-btn" onclick="cyclePoemGenre()">体裁：全部</button><button class="daily-btn" onclick="nextPoem()">换一首</button>
+      <button id="poem-genre-btn" type="button" class="poem-btn poem-genre-btn" aria-haspopup="menu" aria-expanded="false">体裁：全部</button><button class="daily-btn" onclick="nextPoem()">换一首</button>
     </div>
+    <div id="poem-genre-menu" class="poem-genre-menu" role="menu" aria-label="选择诗词体裁" hidden></div>
   </div>
 </div>
 
-<script defer src="/js/site-daily.js?v=67ed32e57b84"></script>
+<script defer src="/js/site-daily.js?v=470fdbba10c0"></script>
 
 <style>
   .daily-wrapper {
@@ -1396,6 +1397,46 @@ Most Frequent Sense：直接采用这个词最常用的意思<br>
     animation: poem-blink 1s steps(1) infinite;
   }
   .poem-expand[hidden] { display: none !important; }
+  .poem-card { position: relative; }
+  .poem-genre-menu {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(4.6rem, 1fr));
+    gap: 0.25rem;
+    min-width: 12rem;
+    padding: 0.4rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(128, 128, 128, 0.24);
+    box-shadow: 0 8px 26px rgba(30, 40, 70, 0.16);
+    text-align: center;
+  }
+  .poem-genre-menu[hidden] { display: none !important; }
+  .poem-genre-option {
+    border: 0;
+    background: transparent;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    padding: 0.38rem 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .poem-genre-option:hover { background: rgba(255, 143, 171, 0.14); color: #e66f8f; }
+  .poem-genre-option.active { background: rgba(255, 143, 171, 0.2); color: #e05f85; font-weight: 600; }
+  [data-user-color-scheme="dark"] .poem-genre-menu {
+    background: rgba(36, 43, 66, 0.97);
+    border-color: rgba(167, 182, 217, 0.24);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+  }
+  [data-user-color-scheme="dark"] .poem-genre-option.active { color: #ff9bb8; }
   @media (max-width: 767px) {
     .poem-card .poem-scroll {
       max-height: none;

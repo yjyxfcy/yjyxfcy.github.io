@@ -1,0 +1,13 @@
+/* Align line-number gutter with code lines: both <pre> boxes share one top offset and line height. */
+.markdown-body figure.highlight td.gutter > pre,
+.markdown-body figure.highlight td.code > pre {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 1.2rem;
+  padding-bottom: 1.2rem;
+  line-height: 1.65;
+}
+
+.toc-text .katex {
+  font-size: 0.94em;
+}
